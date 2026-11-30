@@ -520,7 +520,7 @@ begin
       raise exception 'Produk tidak ditemukan atau tidak aktif';
     end if;
 
-    if v_product.category = 'APPAREL' then
+    if v_product.category = 'APPAREL' or v_product.apparel_type is not null or v_product.category in ('TSHIRT','JACKET','HOODIE') then
       v_size := nullif(upper(trim(coalesce(v_item->>'size',''))),'');
       if v_size is null then
         raise exception 'Ukuran wajib dipilih untuk %', v_product.name;
@@ -533,7 +533,14 @@ begin
       v_size := null;
     end if;
 
-    if v_product.stock is not null then
+    if v_size is not null then
+      update public.apparel_size_stocks
+      set stock = stock - v_requested, updated_at = now()
+      where product_id = v_product.id and size = v_size and stock >= v_requested;
+      if not found then
+        raise exception 'Stok ukuran % untuk produk % tidak mencukupi', v_size, v_product.name;
+      end if;
+    elsif v_product.stock is not null then
       if v_requested > v_product.stock then
         raise exception 'Stok produk % tidak mencukupi', v_product.name;
       end if;
@@ -577,7 +584,7 @@ begin
     from public.products
     where id=(v_item->>'product_id')::uuid;
 
-    if v_product.category = 'APPAREL' then
+    if v_product.category = 'APPAREL' or v_product.apparel_type is not null or v_product.category in ('TSHIRT','JACKET','HOODIE') then
       v_size := nullif(upper(trim(coalesce(v_item->>'size',''))),'');
     else
       v_size := null;
@@ -1142,6 +1149,19 @@ SET default_tablespace = '';
 SET default_table_access_method = "heap";
 
 
+CREATE TABLE IF NOT EXISTS "public"."apparel_size_stocks" (
+    "product_id" "uuid" NOT NULL,
+    "size" "text" NOT NULL,
+    "stock" integer DEFAULT 0 NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "apparel_size_stocks_size_check" CHECK ((("length"(TRIM(BOTH FROM "size")) >= 1) AND ("length"(TRIM(BOTH FROM "size")) <= 20))),
+    CONSTRAINT "apparel_size_stocks_stock_check" CHECK (("stock" >= 0))
+);
+
+
+ALTER TABLE "public"."apparel_size_stocks" OWNER TO "postgres";
+
+
 CREATE TABLE IF NOT EXISTS "public"."apparel_types" (
     "code" "text" NOT NULL,
     "name" "text" NOT NULL,
@@ -1432,6 +1452,11 @@ CREATE TABLE IF NOT EXISTS "public"."site_settings" (
 ALTER TABLE "public"."site_settings" OWNER TO "postgres";
 
 
+ALTER TABLE ONLY "public"."apparel_size_stocks"
+    ADD CONSTRAINT "apparel_size_stocks_pkey" PRIMARY KEY ("product_id", "size");
+
+
+
 ALTER TABLE ONLY "public"."apparel_types"
     ADD CONSTRAINT "apparel_types_name_key" UNIQUE ("name");
 
@@ -1527,6 +1552,10 @@ ALTER TABLE ONLY "public"."site_settings"
 
 
 
+CREATE INDEX "apparel_size_stocks_product_idx" ON "public"."apparel_size_stocks" USING "btree" ("product_id");
+
+
+
 CREATE UNIQUE INDEX "midtrans_transactions_one_active_per_order_idx" ON "public"."midtrans_transactions" USING "btree" ("order_id") WHERE ("transaction_status" = ANY (ARRAY['CREATING'::"text", 'PENDING'::"text"]));
 
 
@@ -1587,6 +1616,11 @@ CREATE OR REPLACE TRIGGER "settings_set_updated_at" BEFORE UPDATE ON "public"."s
 
 
 
+ALTER TABLE ONLY "public"."apparel_size_stocks"
+    ADD CONSTRAINT "apparel_size_stocks_product_id_fkey" FOREIGN KEY ("product_id") REFERENCES "public"."products"("id") ON DELETE CASCADE;
+
+
+
 ALTER TABLE ONLY "public"."midtrans_transactions"
     ADD CONSTRAINT "midtrans_transactions_order_id_fkey" FOREIGN KEY ("order_id") REFERENCES "public"."orders"("id") ON DELETE CASCADE;
 
@@ -1629,6 +1663,27 @@ ALTER TABLE ONLY "public"."profiles"
 
 ALTER TABLE ONLY "public"."promo_members"
     ADD CONSTRAINT "promo_members_used_order_id_fkey" FOREIGN KEY ("used_order_id") REFERENCES "public"."orders"("id") ON DELETE SET NULL;
+
+
+
+ALTER TABLE "public"."apparel_size_stocks" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "apparel_size_stocks_admin_delete" ON "public"."apparel_size_stocks" FOR DELETE TO "authenticated" USING ("public"."is_admin"());
+
+
+
+CREATE POLICY "apparel_size_stocks_admin_insert" ON "public"."apparel_size_stocks" FOR INSERT TO "authenticated" WITH CHECK ("public"."is_admin"());
+
+
+
+CREATE POLICY "apparel_size_stocks_admin_update" ON "public"."apparel_size_stocks" FOR UPDATE TO "authenticated" USING ("public"."is_admin"()) WITH CHECK ("public"."is_admin"());
+
+
+
+CREATE POLICY "apparel_size_stocks_public_select" ON "public"."apparel_size_stocks" FOR SELECT TO "authenticated", "anon" USING (((EXISTS ( SELECT 1
+   FROM "public"."products" "p"
+  WHERE (("p"."id" = "apparel_size_stocks"."product_id") AND ("p"."active" = true)))) OR "public"."is_admin"()));
 
 
 
@@ -2114,6 +2169,12 @@ GRANT ALL ON FUNCTION "public"."sync_order_payment_verification"() TO "service_r
 
 
 
+
+
+
+GRANT ALL ON TABLE "public"."apparel_size_stocks" TO "anon";
+GRANT ALL ON TABLE "public"."apparel_size_stocks" TO "authenticated";
+GRANT ALL ON TABLE "public"."apparel_size_stocks" TO "service_role";
 
 
 

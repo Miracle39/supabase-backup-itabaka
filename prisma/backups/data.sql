@@ -4,7 +4,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict 5vMFAYq3BV0lPdScEirIy32CmYDAbTwNqSEgEUGPlbSx21cm2odtoVkxmSHPHbw
+-- \restrict OCEIy3jaPHklNpGQZlLi3nA4k4avN7UlotzKBi5bv90iNvtNVGe3n0g2E0PZNN4
 
 -- Dumped from database version 17.11
 -- Dumped by pg_dump version 17.12
@@ -50,7 +50,7 @@ COPY "auth"."flow_state" ("id", "user_id", "auth_code", "code_challenge_method",
 --
 
 COPY "auth"."users" ("instance_id", "id", "aud", "role", "email", "encrypted_password", "email_confirmed_at", "invited_at", "confirmation_token", "confirmation_sent_at", "recovery_token", "recovery_sent_at", "email_change_token_new", "email_change", "email_change_sent_at", "last_sign_in_at", "raw_app_meta_data", "raw_user_meta_data", "is_super_admin", "created_at", "updated_at", "phone", "phone_confirmed_at", "phone_change", "phone_change_token", "phone_change_sent_at", "email_change_token_current", "email_change_confirm_status", "banned_until", "reauthentication_token", "reauthentication_sent_at", "is_sso_user", "deleted_at", "is_anonymous") FROM stdin;
-00000000-0000-0000-0000-000000000000	091bbc1b-3dde-4005-af30-6e309b8fdfeb	authenticated	authenticated	itabaka@gmail.com	$2a$10$bZCffyi5CQOvJe71wmSSzO6WHMtal1lEB6/1dNSzuwqRt1TkyFCAK	2026-09-23 12:09:08.996733+00	\N		\N		\N			\N	2026-11-19 22:10:49.140439+00	{"provider": "email", "providers": ["email"]}	{"email_verified": true}	\N	2026-09-23 12:09:08.980081+00	2026-11-28 06:18:33.088848+00	\N	\N			\N		0	\N		\N	f	\N	f
+00000000-0000-0000-0000-000000000000	091bbc1b-3dde-4005-af30-6e309b8fdfeb	authenticated	authenticated	itabaka@gmail.com	$2a$10$bZCffyi5CQOvJe71wmSSzO6WHMtal1lEB6/1dNSzuwqRt1TkyFCAK	2026-09-23 12:09:08.996733+00	\N		\N		\N			\N	2026-11-19 22:10:49.140439+00	{"provider": "email", "providers": ["email"]}	{"email_verified": true}	\N	2026-09-23 12:09:08.980081+00	2026-11-29 17:48:16.77354+00	\N	\N			\N		0	\N		\N	f	\N	f
 \.
 
 
@@ -84,8 +84,8 @@ COPY "auth"."oauth_clients" ("id", "client_secret_hash", "registration_type", "r
 --
 
 COPY "auth"."sessions" ("id", "user_id", "created_at", "updated_at", "factor_id", "aal", "not_after", "refreshed_at", "user_agent", "ip", "tag", "oauth_client_id", "refresh_token_hmac_key", "refresh_token_counter", "scopes") FROM stdin;
-1b2ffbf1-44df-4047-9af0-9b04cc8ba75f	091bbc1b-3dde-4005-af30-6e309b8fdfeb	2026-11-14 19:28:00.769232+00	2026-11-26 03:07:58.620383+00	\N	aal1	\N	2026-11-26 03:07:58.620286	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	104.28.218.132	\N	\N	\N	\N	\N
 47785fd1-72ce-4846-a455-670cd0ab31c7	091bbc1b-3dde-4005-af30-6e309b8fdfeb	2026-11-14 19:18:31.479372+00	2026-11-28 06:18:33.108591+00	\N	aal1	\N	2026-11-28 06:18:33.108497	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	104.28.218.132	\N	\N	\N	\N	\N
+1b2ffbf1-44df-4047-9af0-9b04cc8ba75f	091bbc1b-3dde-4005-af30-6e309b8fdfeb	2026-11-14 19:28:00.769232+00	2026-11-29 17:48:16.78858+00	\N	aal1	\N	2026-11-29 17:48:16.788485	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	104.28.218.132	\N	\N	\N	\N	\N
 08eb3861-d1b6-4fdb-94d0-631ded32e7de	091bbc1b-3dde-4005-af30-6e309b8fdfeb	2026-11-14 22:42:29.361107+00	2026-11-14 22:42:29.361107+00	\N	aal1	\N	\N	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36	104.28.250.136	\N	\N	\N	\N	\N
 08d4b75b-51e9-4667-9848-9052b3601b7c	091bbc1b-3dde-4005-af30-6e309b8fdfeb	2026-11-19 22:10:49.002212+00	2026-11-19 22:10:49.002212+00	\N	aal1	\N	\N	Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1	104.28.218.132	\N	\N	\N	\N	\N
 9dc962d1-8299-4d87-8d0b-0c9e79f54ab2	091bbc1b-3dde-4005-af30-6e309b8fdfeb	2026-11-19 22:10:49.110899+00	2026-11-19 22:10:49.110899+00	\N	aal1	\N	\N	Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1	104.28.218.132	\N	\N	\N	\N	\N
@@ -212,11 +212,14 @@ COPY "auth"."refresh_tokens" ("instance_id", "id", "token", "user_id", "revoked"
 00000000-0000-0000-0000-000000000000	110	r7th6hiqrwpu	091bbc1b-3dde-4005-af30-6e309b8fdfeb	t	2026-11-26 00:12:05.682251+00	2026-11-26 01:41:01.534383+00	k6tk7d3qkm25	47785fd1-72ce-4846-a455-670cd0ab31c7
 00000000-0000-0000-0000-000000000000	111	4oouygk4nuwg	091bbc1b-3dde-4005-af30-6e309b8fdfeb	t	2026-11-26 01:07:21.588989+00	2026-11-26 02:08:25.419066+00	k5pyjxnn6szw	1b2ffbf1-44df-4047-9af0-9b04cc8ba75f
 00000000-0000-0000-0000-000000000000	113	gvqng74nauwx	091bbc1b-3dde-4005-af30-6e309b8fdfeb	t	2026-11-26 02:08:25.428593+00	2026-11-26 03:07:58.582824+00	4oouygk4nuwg	1b2ffbf1-44df-4047-9af0-9b04cc8ba75f
-00000000-0000-0000-0000-000000000000	114	dw7sdwznd7fq	091bbc1b-3dde-4005-af30-6e309b8fdfeb	f	2026-11-26 03:07:58.599319+00	2026-11-26 03:07:58.599319+00	gvqng74nauwx	1b2ffbf1-44df-4047-9af0-9b04cc8ba75f
 00000000-0000-0000-0000-000000000000	112	z7ge6qh363fz	091bbc1b-3dde-4005-af30-6e309b8fdfeb	t	2026-11-26 01:41:01.547112+00	2026-11-26 13:00:46.958617+00	r7th6hiqrwpu	47785fd1-72ce-4846-a455-670cd0ab31c7
 00000000-0000-0000-0000-000000000000	115	g2dtibokdllp	091bbc1b-3dde-4005-af30-6e309b8fdfeb	t	2026-11-26 13:00:46.983989+00	2026-11-27 14:20:47.576751+00	z7ge6qh363fz	47785fd1-72ce-4846-a455-670cd0ab31c7
 00000000-0000-0000-0000-000000000000	116	x5sfbvorad7k	091bbc1b-3dde-4005-af30-6e309b8fdfeb	t	2026-11-27 14:20:47.602403+00	2026-11-28 06:18:33.065072+00	g2dtibokdllp	47785fd1-72ce-4846-a455-670cd0ab31c7
 00000000-0000-0000-0000-000000000000	117	nb5wiijsusrn	091bbc1b-3dde-4005-af30-6e309b8fdfeb	f	2026-11-28 06:18:33.079045+00	2026-11-28 06:18:33.079045+00	x5sfbvorad7k	47785fd1-72ce-4846-a455-670cd0ab31c7
+00000000-0000-0000-0000-000000000000	114	dw7sdwznd7fq	091bbc1b-3dde-4005-af30-6e309b8fdfeb	t	2026-11-26 03:07:58.599319+00	2026-11-29 15:36:34.375107+00	gvqng74nauwx	1b2ffbf1-44df-4047-9af0-9b04cc8ba75f
+00000000-0000-0000-0000-000000000000	118	jog3lwivgjbe	091bbc1b-3dde-4005-af30-6e309b8fdfeb	t	2026-11-29 15:36:34.400578+00	2026-11-29 16:48:53.816024+00	dw7sdwznd7fq	1b2ffbf1-44df-4047-9af0-9b04cc8ba75f
+00000000-0000-0000-0000-000000000000	119	gsfmkiu6ej4b	091bbc1b-3dde-4005-af30-6e309b8fdfeb	t	2026-11-29 16:48:53.833163+00	2026-11-29 17:48:16.752415+00	jog3lwivgjbe	1b2ffbf1-44df-4047-9af0-9b04cc8ba75f
+00000000-0000-0000-0000-000000000000	120	6w43jjnbncrz	091bbc1b-3dde-4005-af30-6e309b8fdfeb	f	2026-11-29 17:48:16.764216+00	2026-11-29 17:48:16.764216+00	gsfmkiu6ej4b	1b2ffbf1-44df-4047-9af0-9b04cc8ba75f
 \.
 
 
@@ -296,6 +299,41 @@ TSHIRT	Kaos	f	10	2026-11-11 21:36:31.391569+00	2026-11-11 21:36:31.391569+00
 
 
 --
+-- Data for Name: products; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY "public"."products" ("id", "code", "name", "description", "price", "image_url", "stock", "active", "sort_order", "created_at", "updated_at", "category", "available_sizes", "apparel_type", "featured") FROM stdin;
+1d9554b9-62e4-45aa-8505-905feaf23e5b	ITB-007	Rotating Standee Ichinose Asuna	\N	120000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/fad4d964-7802-4f85-ba48-2a957790f59f.png	5	t	0	2026-11-24 16:47:37.786204+00	2026-11-25 17:18:05.475028+00	MERCHANDISE	{}	\N	f
+aca4e3e6-28d3-42d8-bad1-3ba8915a3bb4	ITB-003	C&C Sticker Pack	Art By Oshii	10000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/2aecb6c9-d2d3-410c-be71-7fbbe099470f.png	5	t	30	2026-09-23 12:03:15.698514+00	2026-11-26 01:03:24.71424+00	MERCHANDISE	{}	\N	f
+6cf8ac72-c00a-4577-8535-138bca761e68	APP-003	Jaket ARA IRNG	\N	400000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/11916c1e-4ebf-4cd8-8f70-2f10fa59a2d7.jpg	3	t	0	2026-10-03 09:15:45.064886+00	2026-11-25 17:40:49.706723+00	APPAREL	{L,XL,2XL}	JACKET	f
+04cdbbdf-07db-44f4-bcac-e6c9d12145c1	ITB-002	Ichinose Asuna School w R125 itansha photocard	\N	50000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/2c1a05e9-a9c2-4985-95a3-a6934e1e9211.png	5	t	0	2026-11-14 22:05:24.654612+00	2026-11-29 15:52:12.749496+00	MERCHANDISE	{}	\N	f
+c7c87c22-78b2-40ec-8a04-83c493dc0b1b	APP-004	Itabaka Hoddie v7	\N	220000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/cd10ce78-db3a-4a67-931c-1075fba7d185.jpg	4	t	0	2026-11-24 16:48:28.414432+00	2026-11-25 17:22:33.465487+00	APPAREL	{M,L,XL}	HOODIE	f
+712e41e7-8d86-499d-868e-c3f28e51b5af	APP-001	Jaket ARA Biru	\N	400000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/7bf90a31-3e67-423d-b8bb-c20083662685.jpg	\N	t	0	2026-10-02 23:45:30.642821+00	2026-11-29 17:49:53.686058+00	APPAREL	{S,M,L,XL,XXL}	JACKET	f
+8a637a2e-2359-449e-80ff-69c79669730e	APP-002	Tshirt	asdasdsa	250000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/7efce189-5faf-4d2b-92d9-7333d5d56729.jpg	0	f	0	2026-10-03 09:12:05.99958+00	2026-11-29 17:50:10.382512+00	APPAREL	{M,L,XL}	TSHIRT	f
+e6f00df9-6ff6-4b11-8092-af24e540c29c	APP-005	Itabaka Hoodie v3	\N	220000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/2bb8ad94-b378-426d-8792-191cf59e0fdc.jpg	9	t	0	2026-11-24 16:48:51.148227+00	2026-11-25 17:26:09.574985+00	APPAREL	{L,XL,2XL}	HOODIE	f
+2405f07d-b40c-4df2-a4ca-fb28f03219c2	ITB-006	Keychain GR Supra	art by.........	30000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/23601b3a-ac5a-4e75-8fcc-adf6884a5983.png	10	t	0	2026-10-03 17:33:52.146386+00	2026-11-25 17:46:41.58774+00	MERCHANDISE	{}	\N	f
+03b97cd0-0eda-4b57-b740-99f2d68e5be4	ITB-005	Volkswagen Scirocco GT 24 Sunaookami Shiroko	Art by @hazaky	175000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/6c79e246-3528-4719-b5cf-92e326d3c524.png	1	t	0	2026-10-03 09:14:39.496659+00	2026-11-25 17:46:47.451162+00	MERCHANDISE	{}	\N	f
+4c614771-69cf-4f8d-b4e2-3da8be684a49	ITB-001	Yvonne Acrylic Standee	Art By Hameru	140000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/3997379b-1b76-454f-a614-84d0ff871219.png	4	t	10	2026-09-23 12:03:15.698514+00	2026-11-25 17:46:52.896682+00	MERCHANDISE	{}	\N	f
+a8e991fc-b5ab-487c-886a-b385eac8a3dd	ITB-008	Keychain Sawit Industries	\N	30000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/be0b494d-f1a6-4336-b9b2-2cc54fc4c182.png	7	t	0	2026-11-24 16:47:58.836645+00	2026-11-25 23:12:12.866025+00	MERCHANDISE	{}	\N	f
+7b84e2ce-3092-45b5-a88d-d442c1a3facd	ITB-004	Keychain Ichinose Asuna	Art by Oshii	30000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/b1f50c49-70be-4cff-b01d-f013db3964e3.png	7	t	0	2026-10-03 09:12:56.87318+00	2026-11-25 23:51:16.575518+00	MERCHANDISE	{}	\N	f
+f0d41124-482d-4f5e-9041-7863b0d4ae92	ITB-009	Standee Rio Armed	\N	140000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/dcc26d7b-c46a-48a5-9147-90a3d632a062.png	10	t	0	2026-11-26 00:56:04.663213+00	2026-11-26 00:56:04.663213+00	MERCHANDISE	{}	\N	f
+\.
+
+
+--
+-- Data for Name: apparel_size_stocks; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY "public"."apparel_size_stocks" ("product_id", "size", "stock", "updated_at") FROM stdin;
+712e41e7-8d86-499d-868e-c3f28e51b5af	S	3	2026-11-29 17:49:53.829128+00
+712e41e7-8d86-499d-868e-c3f28e51b5af	M	3	2026-11-29 17:49:53.829128+00
+712e41e7-8d86-499d-868e-c3f28e51b5af	L	3	2026-11-29 17:49:53.829128+00
+712e41e7-8d86-499d-868e-c3f28e51b5af	XL	3	2026-11-29 17:49:53.829128+00
+712e41e7-8d86-499d-868e-c3f28e51b5af	XXL	0	2026-11-29 17:49:53.829128+00
+\.
+
+
+--
 -- Data for Name: orders; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
@@ -352,28 +390,6 @@ fe3307a6-fff7-4948-b05d-e3448d0ba7b9	a45a2d36-41a2-427e-a1c9-e191a2ff015b	ITB-PO
 a4e03a1f-b8f9-4a13-8ba8-821551c42eaf	3a732e3b-9f39-45bc-89d7-ede4b1f1afa1	ITB-PO-2026-000072-M1	d1d8b085-7e0a-4033-87a0-22ba100773db	https://app.sandbox.midtrans.com/snap/v4/redirection/d1d8b085-7e0a-4033-87a0-22ba100773db	60000	SETTLEMENT	5f422048-5680-4625-9596-93fba9737bb0	bank_transfer	bca	accept	200	2026-11-25 23:51:22+00	2026-11-25 23:51:31+00	{"currency": "IDR", "order_id": "ITB-PO-2026-000072-M1", "va_numbers": [{"bank": "bca", "va_number": "86389135416687522576892"}], "expiry_time": "2026-11-27 06:51:22", "merchant_id": "M664486389", "status_code": "200", "fraud_status": "accept", "gross_amount": "60000.00", "payment_type": "bank_transfer", "signature_key": "13297b53de9b2210a65984c1d0d334dbe39027837cd69e6f8dd471fb78fbb0cacb9eba450c9f9298e95da8821beb35b5a90d1583d6f88a76bc718dab9977b73d", "status_message": "midtrans payment notification", "transaction_id": "5f422048-5680-4625-9596-93fba9737bb0", "payment_amounts": [], "settlement_time": "2026-11-26 06:51:31", "customer_details": {"email": "luqmankun9029@gmail.com", "phone": "234234242342342", "full_name": "tes mindtrans error payment"}, "transaction_time": "2026-11-26 06:51:22", "transaction_status": "settlement"}	2026-11-25 23:51:32.363+00	2026-11-25 23:51:17.52425+00	2026-11-25 23:51:32.363+00
 4ba71c3f-7df6-4cbf-9177-201b30addd84	0b4f143b-9cbe-47c2-a91b-b3e4ef72dae8	ITB-PO-2026-000070-M1	154eb80f-fe88-4786-91e1-463d4880689a	https://app.sandbox.midtrans.com/snap/v4/redirection/154eb80f-fe88-4786-91e1-463d4880689a	400000	CANCELLED_LOCAL	\N	\N	\N	\N	\N	\N	\N	\N	\N	2026-11-24 22:01:57.114653+00	2026-11-26 00:47:42.45+00
 d30d61fd-3670-4e9f-b751-05e44d986576	93f7b233-7965-44d0-811a-8f5f4d975e7c	ITB-PO-2026-000071-M1	7294f00e-510d-4223-9b56-65bc0c3b0c83	https://app.sandbox.midtrans.com/snap/v4/redirection/7294f00e-510d-4223-9b56-65bc0c3b0c83	60000	CANCELLED_LOCAL	\N	\N	\N	\N	\N	\N	\N	\N	\N	2026-11-25 23:12:14.168096+00	2026-11-26 00:47:50.058+00
-\.
-
-
---
--- Data for Name: products; Type: TABLE DATA; Schema: public; Owner: postgres
---
-
-COPY "public"."products" ("id", "code", "name", "description", "price", "image_url", "stock", "active", "sort_order", "created_at", "updated_at", "category", "available_sizes", "apparel_type", "featured") FROM stdin;
-1d9554b9-62e4-45aa-8505-905feaf23e5b	ITB-007	Rotating Standee Ichinose Asuna	\N	120000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/fad4d964-7802-4f85-ba48-2a957790f59f.png	5	t	0	2026-11-24 16:47:37.786204+00	2026-11-25 17:18:05.475028+00	MERCHANDISE	{}	\N	f
-aca4e3e6-28d3-42d8-bad1-3ba8915a3bb4	ITB-003	C&C Sticker Pack	Art By Oshii	10000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/2aecb6c9-d2d3-410c-be71-7fbbe099470f.png	5	t	30	2026-09-23 12:03:15.698514+00	2026-11-26 01:03:24.71424+00	MERCHANDISE	{}	\N	f
-6cf8ac72-c00a-4577-8535-138bca761e68	APP-003	Jaket ARA IRNG	\N	400000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/11916c1e-4ebf-4cd8-8f70-2f10fa59a2d7.jpg	3	t	0	2026-10-03 09:15:45.064886+00	2026-11-25 17:40:49.706723+00	APPAREL	{L,XL,2XL}	JACKET	f
-c7c87c22-78b2-40ec-8a04-83c493dc0b1b	APP-004	Itabaka Hoddie v7	\N	220000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/cd10ce78-db3a-4a67-931c-1075fba7d185.jpg	4	t	0	2026-11-24 16:48:28.414432+00	2026-11-25 17:22:33.465487+00	APPAREL	{M,L,XL}	HOODIE	f
-e6f00df9-6ff6-4b11-8092-af24e540c29c	APP-005	Itabaka Hoodie v3	\N	220000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/2bb8ad94-b378-426d-8792-191cf59e0fdc.jpg	9	t	0	2026-11-24 16:48:51.148227+00	2026-11-25 17:26:09.574985+00	APPAREL	{L,XL,2XL}	HOODIE	f
-04cdbbdf-07db-44f4-bcac-e6c9d12145c1	ITB-002	Ichinose Asuna School w R125 itansha photocard	\N	50000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/2c1a05e9-a9c2-4985-95a3-a6934e1e9211.png	5	t	0	2026-11-14 22:05:24.654612+00	2026-11-25 17:46:33.991974+00	MERCHANDISE	{}	\N	f
-8a637a2e-2359-449e-80ff-69c79669730e	APP-002	Tshirt	asdasdsa	250000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/7efce189-5faf-4d2b-92d9-7333d5d56729.jpg	0	t	0	2026-10-03 09:12:05.99958+00	2026-11-22 17:26:06.16507+00	APPAREL	{M,L,XL}	TSHIRT	f
-2405f07d-b40c-4df2-a4ca-fb28f03219c2	ITB-006	Keychain GR Supra	art by.........	30000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/23601b3a-ac5a-4e75-8fcc-adf6884a5983.png	10	t	0	2026-10-03 17:33:52.146386+00	2026-11-25 17:46:41.58774+00	MERCHANDISE	{}	\N	f
-03b97cd0-0eda-4b57-b740-99f2d68e5be4	ITB-005	Volkswagen Scirocco GT 24 Sunaookami Shiroko	Art by @hazaky	175000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/6c79e246-3528-4719-b5cf-92e326d3c524.png	1	t	0	2026-10-03 09:14:39.496659+00	2026-11-25 17:46:47.451162+00	MERCHANDISE	{}	\N	f
-4c614771-69cf-4f8d-b4e2-3da8be684a49	ITB-001	Yvonne Acrylic Standee	Art By Hameru	140000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/3997379b-1b76-454f-a614-84d0ff871219.png	4	t	10	2026-09-23 12:03:15.698514+00	2026-11-25 17:46:52.896682+00	MERCHANDISE	{}	\N	f
-a8e991fc-b5ab-487c-886a-b385eac8a3dd	ITB-008	Keychain Sawit Industries	\N	30000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/be0b494d-f1a6-4336-b9b2-2cc54fc4c182.png	7	t	0	2026-11-24 16:47:58.836645+00	2026-11-25 23:12:12.866025+00	MERCHANDISE	{}	\N	f
-7b84e2ce-3092-45b5-a88d-d442c1a3facd	ITB-004	Keychain Ichinose Asuna	Art by Oshii	30000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/b1f50c49-70be-4cff-b01d-f013db3964e3.png	7	t	0	2026-10-03 09:12:56.87318+00	2026-11-25 23:51:16.575518+00	MERCHANDISE	{}	\N	f
-f0d41124-482d-4f5e-9041-7863b0d4ae92	ITB-009	Standee Rio Armed	\N	140000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/dcc26d7b-c46a-48a5-9147-90a3d632a062.png	10	t	0	2026-11-26 00:56:04.663213+00	2026-11-26 00:56:04.663213+00	MERCHANDISE	{}	\N	f
-712e41e7-8d86-499d-868e-c3f28e51b5af	APP-001	Jaket ARA Biru	\N	400000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/7bf90a31-3e67-423d-b8bb-c20083662685.jpg	2	t	0	2026-10-02 23:45:30.642821+00	2026-11-25 17:40:43.299567+00	APPAREL	{M,L,XL}	JACKET	f
 \.
 
 
@@ -553,9 +569,9 @@ a1a7a17b-8a13-4357-8699-d45979050024	D4112GW	PANGESTU MUHAMAD RIZKI	FIXED	100000
 --
 
 COPY "public"."site_hero_slides" ("id", "image_url", "title", "subtitle", "button_text", "button_url", "sort_order", "is_active", "created_at", "updated_at") FROM stdin;
-dc6cda6e-6471-46d6-beca-98e6cf6b7d39	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/site-media/hero-slides/9a44b557-83c0-43d3-a7ce-22fbab8b05f9.png					3	t	2026-11-26 00:10:34.55868+00	2026-11-26 00:11:09.746+00
 624fb0fa-f528-43ce-981b-bdca2b6a323b	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/site-media/hero-slides/4d87d972-d5ea-4dca-b2ad-48dcada97b9f.jpg					2	t	2026-11-24 19:07:06.212529+00	2026-11-26 00:11:11.892+00
 4a4ee762-2f1e-4b14-a593-31447948e95d	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/site-media/hero-slides/69cce773-3f9b-4ba4-ae73-4c5aced7cdd1.jpg					1	t	2026-11-24 18:51:29.421134+00	2026-11-26 00:11:13.086+00
+dc6cda6e-6471-46d6-beca-98e6cf6b7d39	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/site-media/hero-slides/9a44b557-83c0-43d3-a7ce-22fbab8b05f9.png					3	t	2026-11-26 00:10:34.55868+00	2026-11-29 15:51:43.627+00
 \.
 
 
@@ -577,7 +593,7 @@ itasha-faqs	Itasha FAQs		t	30	2026-11-26 03:42:45.148+00	[{"text": "Sebenarnya k
 --
 
 COPY "public"."site_settings" ("id", "site_name", "site_title", "site_description", "logo_url", "banner_url", "primary_color", "accent_color", "updated_at", "qris_image_url", "bca_account_name", "bca_account_number", "dp_percentage", "full_payment_enabled", "midtrans_enabled") FROM stdin;
-1	ITABAKA	Itabaka Pre-Order	Search, Add, Pay, Weeb	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/site-media/logo/248ef2ea-573d-42aa-987d-1b6ed139df5e.png	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/site-media/banner/a352ee6c-8985-4a07-84ea-9975ed98e6bc.png	#ffffff	#ff0000	2026-11-26 00:11:15.14993+00	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/site-media/qris/36c6f124-c788-4aff-83c5-27d5b13a09e5.png	Fauzi Agung Gumelar	3462518142	50	t	t
+1	ITABAKA	Itabaka Pre-Order	Search, Add, Pay, Weeb	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/site-media/logo/248ef2ea-573d-42aa-987d-1b6ed139df5e.png	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/site-media/banner/a352ee6c-8985-4a07-84ea-9975ed98e6bc.png	#ffffff	#ff0000	2026-11-29 15:51:44.457271+00	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/site-media/qris/36c6f124-c788-4aff-83c5-27d5b13a09e5.png	Fauzi Agung Gumelar	3462518142	50	t	t
 \.
 
 
@@ -585,7 +601,7 @@ COPY "public"."site_settings" ("id", "site_name", "site_title", "site_descriptio
 -- Name: refresh_tokens_id_seq; Type: SEQUENCE SET; Schema: auth; Owner: supabase_auth_admin
 --
 
-SELECT pg_catalog.setval('"auth"."refresh_tokens_id_seq"', 117, true);
+SELECT pg_catalog.setval('"auth"."refresh_tokens_id_seq"', 120, true);
 
 
 --
@@ -599,6 +615,6 @@ SELECT pg_catalog.setval('"public"."order_invoice_seq"', 72, true);
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict 5vMFAYq3BV0lPdScEirIy32CmYDAbTwNqSEgEUGPlbSx21cm2odtoVkxmSHPHbw
+-- \unrestrict OCEIy3jaPHklNpGQZlLi3nA4k4avN7UlotzKBi5bv90iNvtNVGe3n0g2E0PZNN4
 
 RESET ALL;
