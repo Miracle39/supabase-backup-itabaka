@@ -45,6 +45,52 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA "extensions";
 
 
 
+CREATE OR REPLACE FUNCTION "public"."apply_apparel_size_extra_price"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO 'public', 'pg_temp'
+    AS $$
+declare
+  v_base_price bigint;
+  v_category text;
+  v_apparel_type text;
+  v_extra_price bigint := 0;
+  v_size text;
+begin
+  select p.price, p.category, p.apparel_type
+    into v_base_price, v_category, v_apparel_type
+  from public.products p
+  where p.id = new.product_id;
+
+  if coalesce(v_category, '') = 'APPAREL'
+     or nullif(trim(coalesce(v_apparel_type, '')), '') is not null then
+    v_size := upper(trim(coalesce(new.size, '')));
+    if v_size = '' then
+      raise exception 'Ukuran Apparel wajib dipilih';
+    end if;
+
+    -- Ukuran XS sampai L tidak pernah dikenakan harga tambahan,
+    -- termasuk jika masih ada baris harga lama di apparel_size_prices.
+    if v_size not in ('XS', 'S', 'M', 'L') then
+      select coalesce(sp.extra_price, 0)
+        into v_extra_price
+      from public.apparel_size_prices sp
+      where sp.product_id = new.product_id
+        and upper(trim(sp.size)) = v_size;
+    else
+      v_extra_price := 0;
+    end if;
+
+    new.unit_price := coalesce(v_base_price, new.unit_price) + coalesce(v_extra_price, 0);
+  end if;
+
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."apply_apparel_size_extra_price"() OWNER TO "postgres";
+
+
 CREATE OR REPLACE FUNCTION "public"."attach_payment_proof"("p_order_id" "uuid", "p_proof_token" "uuid", "p_proof_path" "text") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
     SET "search_path" TO 'public', 'pg_temp'
@@ -1144,9 +1190,66 @@ $$;
 
 ALTER FUNCTION "public"."sync_order_payment_verification"() OWNER TO "postgres";
 
+
+CREATE OR REPLACE FUNCTION "public"."sync_order_total_from_items"() RETURNS "trigger"
+    LANGUAGE "plpgsql" SECURITY DEFINER
+    SET "search_path" TO 'public', 'pg_temp'
+    AS $$
+declare
+  v_total bigint;
+  v_plan text;
+  v_dp_percentage integer := 50;
+begin
+  select coalesce(sum(oi.subtotal), 0)::bigint
+    into v_total
+  from public.order_items oi
+  where oi.order_id = new.order_id;
+
+  select o.payment_plan into v_plan
+  from public.orders o
+  where o.id = new.order_id;
+
+  select coalesce(ss.dp_percentage, 50)
+    into v_dp_percentage
+  from public.site_settings ss
+  where ss.id = 1;
+
+  if v_total <= 0 then
+    raise exception 'Total pesanan harus lebih dari 0';
+  end if;
+
+  update public.orders
+  set total_amount = v_total,
+      payment_amount_due = case
+        when v_plan = 'FULL' then v_total
+        else greatest(1, ceil(v_total::numeric * coalesce(v_dp_percentage, 50) / 100))::bigint
+      end
+  where id = new.order_id;
+
+  return new;
+end;
+$$;
+
+
+ALTER FUNCTION "public"."sync_order_total_from_items"() OWNER TO "postgres";
+
 SET default_tablespace = '';
 
 SET default_table_access_method = "heap";
+
+
+CREATE TABLE IF NOT EXISTS "public"."apparel_size_prices" (
+    "product_id" "uuid" NOT NULL,
+    "size" "text" NOT NULL,
+    "extra_price" bigint DEFAULT 0 NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "updated_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    CONSTRAINT "apparel_size_prices_extra_price_check" CHECK (("extra_price" >= 0)),
+    CONSTRAINT "apparel_size_prices_size_check" CHECK ((("length"(TRIM(BOTH FROM "size")) >= 1) AND ("length"(TRIM(BOTH FROM "size")) <= 20)))
+);
+
+
+ALTER TABLE "public"."apparel_size_prices" OWNER TO "postgres";
 
 
 CREATE TABLE IF NOT EXISTS "public"."apparel_size_stocks" (
@@ -1452,6 +1555,11 @@ CREATE TABLE IF NOT EXISTS "public"."site_settings" (
 ALTER TABLE "public"."site_settings" OWNER TO "postgres";
 
 
+ALTER TABLE ONLY "public"."apparel_size_prices"
+    ADD CONSTRAINT "apparel_size_prices_pkey" PRIMARY KEY ("product_id", "size");
+
+
+
 ALTER TABLE ONLY "public"."apparel_size_stocks"
     ADD CONSTRAINT "apparel_size_stocks_pkey" PRIMARY KEY ("product_id", "size");
 
@@ -1592,7 +1700,15 @@ CREATE INDEX "site_hero_slides_active_order_idx" ON "public"."site_hero_slides" 
 
 
 
+CREATE OR REPLACE TRIGGER "order_items_apply_apparel_size_extra_price" BEFORE INSERT ON "public"."order_items" FOR EACH ROW EXECUTE FUNCTION "public"."apply_apparel_size_extra_price"();
+
+
+
 CREATE OR REPLACE TRIGGER "order_items_set_product_category" BEFORE INSERT ON "public"."order_items" FOR EACH ROW EXECUTE FUNCTION "public"."set_order_item_product_category"();
+
+
+
+CREATE OR REPLACE TRIGGER "order_items_sync_order_total" AFTER INSERT ON "public"."order_items" FOR EACH ROW EXECUTE FUNCTION "public"."sync_order_total_from_items"();
 
 
 
@@ -1613,6 +1729,11 @@ CREATE OR REPLACE TRIGGER "products_set_updated_at" BEFORE UPDATE ON "public"."p
 
 
 CREATE OR REPLACE TRIGGER "settings_set_updated_at" BEFORE UPDATE ON "public"."site_settings" FOR EACH ROW EXECUTE FUNCTION "public"."set_updated_at"();
+
+
+
+ALTER TABLE ONLY "public"."apparel_size_prices"
+    ADD CONSTRAINT "apparel_size_prices_product_id_fkey" FOREIGN KEY ("product_id") REFERENCES "public"."products"("id") ON DELETE CASCADE;
 
 
 
@@ -1663,6 +1784,27 @@ ALTER TABLE ONLY "public"."profiles"
 
 ALTER TABLE ONLY "public"."promo_members"
     ADD CONSTRAINT "promo_members_used_order_id_fkey" FOREIGN KEY ("used_order_id") REFERENCES "public"."orders"("id") ON DELETE SET NULL;
+
+
+
+ALTER TABLE "public"."apparel_size_prices" ENABLE ROW LEVEL SECURITY;
+
+
+CREATE POLICY "apparel_size_prices_admin_delete" ON "public"."apparel_size_prices" FOR DELETE TO "authenticated" USING ("public"."is_admin"());
+
+
+
+CREATE POLICY "apparel_size_prices_admin_insert" ON "public"."apparel_size_prices" FOR INSERT TO "authenticated" WITH CHECK ("public"."is_admin"());
+
+
+
+CREATE POLICY "apparel_size_prices_admin_update" ON "public"."apparel_size_prices" FOR UPDATE TO "authenticated" USING ("public"."is_admin"()) WITH CHECK ("public"."is_admin"());
+
+
+
+CREATE POLICY "apparel_size_prices_public_select" ON "public"."apparel_size_prices" FOR SELECT TO "authenticated", "anon" USING ((EXISTS ( SELECT 1
+   FROM "public"."products" "p"
+  WHERE (("p"."id" = "apparel_size_prices"."product_id") AND (("p"."active" = true) OR "public"."is_admin"())))));
 
 
 
@@ -2045,6 +2187,12 @@ GRANT USAGE ON SCHEMA "public" TO "service_role";
 
 
 
+GRANT ALL ON FUNCTION "public"."apply_apparel_size_extra_price"() TO "anon";
+GRANT ALL ON FUNCTION "public"."apply_apparel_size_extra_price"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."apply_apparel_size_extra_price"() TO "service_role";
+
+
+
 REVOKE ALL ON FUNCTION "public"."attach_payment_proof"("p_order_id" "uuid", "p_proof_token" "uuid", "p_proof_path" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."attach_payment_proof"("p_order_id" "uuid", "p_proof_token" "uuid", "p_proof_path" "text") TO "anon";
 GRANT ALL ON FUNCTION "public"."attach_payment_proof"("p_order_id" "uuid", "p_proof_token" "uuid", "p_proof_path" "text") TO "authenticated";
@@ -2157,6 +2305,9 @@ GRANT ALL ON FUNCTION "public"."sync_order_payment_verification"() TO "service_r
 
 
 
+GRANT ALL ON FUNCTION "public"."sync_order_total_from_items"() TO "anon";
+GRANT ALL ON FUNCTION "public"."sync_order_total_from_items"() TO "authenticated";
+GRANT ALL ON FUNCTION "public"."sync_order_total_from_items"() TO "service_role";
 
 
 
@@ -2169,6 +2320,15 @@ GRANT ALL ON FUNCTION "public"."sync_order_payment_verification"() TO "service_r
 
 
 
+
+
+
+
+
+
+GRANT ALL ON TABLE "public"."apparel_size_prices" TO "anon";
+GRANT ALL ON TABLE "public"."apparel_size_prices" TO "authenticated";
+GRANT ALL ON TABLE "public"."apparel_size_prices" TO "service_role";
 
 
 
