@@ -4,7 +4,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict rrFUOikGYd8gT6EPlJPkEG0ntk94KxeppnVXBeMvkkf28JyZEe7Ypo5QcQMWwEM
+-- \restrict fHC9O5YVXQujHfx5hQAGGAf2WMDFGj8XHDeBoyVLK4ELDc1OszghD1ppAKgP4Pn
 
 -- Dumped from database version 17.11
 -- Dumped by pg_dump version 17.12
@@ -50,7 +50,7 @@ COPY "auth"."flow_state" ("id", "user_id", "auth_code", "code_challenge_method",
 --
 
 COPY "auth"."users" ("instance_id", "id", "aud", "role", "email", "encrypted_password", "email_confirmed_at", "invited_at", "confirmation_token", "confirmation_sent_at", "recovery_token", "recovery_sent_at", "email_change_token_new", "email_change", "email_change_sent_at", "last_sign_in_at", "raw_app_meta_data", "raw_user_meta_data", "is_super_admin", "created_at", "updated_at", "phone", "phone_confirmed_at", "phone_change", "phone_change_token", "phone_change_sent_at", "email_change_token_current", "email_change_confirm_status", "banned_until", "reauthentication_token", "reauthentication_sent_at", "is_sso_user", "deleted_at", "is_anonymous") FROM stdin;
-00000000-0000-0000-0000-000000000000	091bbc1b-3dde-4005-af30-6e309b8fdfeb	authenticated	authenticated	itabaka@gmail.com	$2a$10$bZCffyi5CQOvJe71wmSSzO6WHMtal1lEB6/1dNSzuwqRt1TkyFCAK	2026-09-23 12:09:08.996733+00	\N		\N		\N			\N	2026-12-01 17:42:02.525737+00	{"provider": "email", "providers": ["email"]}	{"email_verified": true}	\N	2026-09-23 12:09:08.980081+00	2026-12-01 17:48:26.673576+00	\N	\N			\N		0	\N		\N	f	\N	f
+00000000-0000-0000-0000-000000000000	091bbc1b-3dde-4005-af30-6e309b8fdfeb	authenticated	authenticated	itabaka@gmail.com	$2a$10$bZCffyi5CQOvJe71wmSSzO6WHMtal1lEB6/1dNSzuwqRt1TkyFCAK	2026-09-23 12:09:08.996733+00	\N		\N		\N			\N	2026-12-01 17:42:02.525737+00	{"provider": "email", "providers": ["email"]}	{"email_verified": true}	\N	2026-09-23 12:09:08.980081+00	2026-12-02 19:41:22.141863+00	\N	\N			\N		0	\N		\N	f	\N	f
 \.
 
 
@@ -85,7 +85,7 @@ COPY "auth"."oauth_clients" ("id", "client_secret_hash", "registration_type", "r
 
 COPY "auth"."sessions" ("id", "user_id", "created_at", "updated_at", "factor_id", "aal", "not_after", "refreshed_at", "user_agent", "ip", "tag", "oauth_client_id", "refresh_token_hmac_key", "refresh_token_counter", "scopes") FROM stdin;
 5a2de56f-e109-4d42-8625-7deb29932f4c	091bbc1b-3dde-4005-af30-6e309b8fdfeb	2026-12-01 17:42:02.52761+00	2026-12-01 17:42:02.52761+00	\N	aal1	\N	\N	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	104.28.218.132	\N	\N	\N	\N	\N
-a8292aa0-ebe0-422d-8582-db603f0fbc56	091bbc1b-3dde-4005-af30-6e309b8fdfeb	2026-11-30 19:00:49.583068+00	2026-12-01 17:48:26.688885+00	\N	aal1	\N	2026-12-01 17:48:26.688766	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	104.28.218.132	\N	\N	\N	\N	\N
+a8292aa0-ebe0-422d-8582-db603f0fbc56	091bbc1b-3dde-4005-af30-6e309b8fdfeb	2026-11-30 19:00:49.583068+00	2026-12-02 19:41:22.159492+00	\N	aal1	\N	2026-12-02 19:41:22.158799	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	104.28.218.132	\N	\N	\N	\N	\N
 \.
 
 
@@ -170,7 +170,8 @@ COPY "auth"."one_time_tokens" ("id", "user_id", "token_type", "token_hash", "rel
 COPY "auth"."refresh_tokens" ("instance_id", "id", "token", "user_id", "revoked", "created_at", "updated_at", "parent", "session_id") FROM stdin;
 00000000-0000-0000-0000-000000000000	125	c44i6a2pyuw3	091bbc1b-3dde-4005-af30-6e309b8fdfeb	f	2026-12-01 17:42:02.56617+00	2026-12-01 17:42:02.56617+00	\N	5a2de56f-e109-4d42-8625-7deb29932f4c
 00000000-0000-0000-0000-000000000000	124	v23zmblk6mls	091bbc1b-3dde-4005-af30-6e309b8fdfeb	t	2026-11-30 19:00:49.608593+00	2026-12-01 17:48:26.64431+00	\N	a8292aa0-ebe0-422d-8582-db603f0fbc56
-00000000-0000-0000-0000-000000000000	126	kneaj7us3dza	091bbc1b-3dde-4005-af30-6e309b8fdfeb	f	2026-12-01 17:48:26.660337+00	2026-12-01 17:48:26.660337+00	v23zmblk6mls	a8292aa0-ebe0-422d-8582-db603f0fbc56
+00000000-0000-0000-0000-000000000000	126	kneaj7us3dza	091bbc1b-3dde-4005-af30-6e309b8fdfeb	t	2026-12-01 17:48:26.660337+00	2026-12-02 19:41:22.11815+00	v23zmblk6mls	a8292aa0-ebe0-422d-8582-db603f0fbc56
+00000000-0000-0000-0000-000000000000	127	zrfs5m6zuia2	091bbc1b-3dde-4005-af30-6e309b8fdfeb	f	2026-12-02 19:41:22.133993+00	2026-12-02 19:41:22.133993+00	kneaj7us3dza	a8292aa0-ebe0-422d-8582-db603f0fbc56
 \.
 
 
@@ -578,7 +579,7 @@ COPY "public"."site_settings" ("id", "site_name", "site_title", "site_descriptio
 -- Name: refresh_tokens_id_seq; Type: SEQUENCE SET; Schema: auth; Owner: supabase_auth_admin
 --
 
-SELECT pg_catalog.setval('"auth"."refresh_tokens_id_seq"', 126, true);
+SELECT pg_catalog.setval('"auth"."refresh_tokens_id_seq"', 127, true);
 
 
 --
@@ -592,6 +593,6 @@ SELECT pg_catalog.setval('"public"."order_invoice_seq"', 73, true);
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict rrFUOikGYd8gT6EPlJPkEG0ntk94KxeppnVXBeMvkkf28JyZEe7Ypo5QcQMWwEM
+-- \unrestrict fHC9O5YVXQujHfx5hQAGGAf2WMDFGj8XHDeBoyVLK4ELDc1OszghD1ppAKgP4Pn
 
 RESET ALL;
