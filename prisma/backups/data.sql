@@ -4,7 +4,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict htrooXf5ioylnup7Pbxc2GWmL9yMiPXUIEVgHc1JBa0aiu7aDmhdeI2hV1oGPTI
+-- \restrict sTY6nTtU0MCOq3olUiLa8TTYCrd3d90a5SbvgLAVixKC4s0Ttl4V8OMNoTyapQI
 
 -- Dumped from database version 17.11
 -- Dumped by pg_dump version 17.12
@@ -487,6 +487,9 @@ e8ffbf63-9ea2-4ba5-8a5b-b56d6c5ba81e	712e41e7-8d86-499d-868e-c3f28e51b5af	2026-1
 078a8315-c875-4d98-9169-0cbb9aa3b994	e6f00df9-6ff6-4b11-8092-af24e540c29c	2026-11-30 18:04:50.849984+00	\N
 7c0571f9-4b25-42ef-a10b-decea2c5ec3c	e6f00df9-6ff6-4b11-8092-af24e540c29c	2026-11-30 18:04:51.070233+00	\N
 29570526-9e64-4ce8-93d1-331b01fcf500	712e41e7-8d86-499d-868e-c3f28e51b5af	2026-11-30 18:04:53.29507+00	\N
+b05d27c6-9f61-4caa-8299-0d63456b6b16	6cf8ac72-c00a-4577-8535-138bca761e68	2026-12-04 21:17:32.882268+00	\N
+bbba1e96-560c-4c3d-944c-0a536548c7eb	6cf8ac72-c00a-4577-8535-138bca761e68	2026-12-04 21:17:33.484165+00	\N
+ef0c1951-755a-40ac-a367-850d0cd248ce	aca4e3e6-28d3-42d8-bad1-3ba8915a3bb4	2026-12-04 21:17:36.638469+00	\N
 \.
 
 
@@ -593,6 +596,6 @@ SELECT pg_catalog.setval('"public"."order_invoice_seq"', 73, true);
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict htrooXf5ioylnup7Pbxc2GWmL9yMiPXUIEVgHc1JBa0aiu7aDmhdeI2hV1oGPTI
+-- \unrestrict sTY6nTtU0MCOq3olUiLa8TTYCrd3d90a5SbvgLAVixKC4s0Ttl4V8OMNoTyapQI
 
 RESET ALL;
