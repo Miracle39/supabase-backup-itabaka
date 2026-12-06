@@ -4,7 +4,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict sTY6nTtU0MCOq3olUiLa8TTYCrd3d90a5SbvgLAVixKC4s0Ttl4V8OMNoTyapQI
+-- \restrict Dn4JrJqaVDxUofDdt7vphnGdGunrSL4PSCllcPiYjAGnFWMGytdvRNGZmfOtZAO
 
 -- Dumped from database version 17.11
 -- Dumped by pg_dump version 17.12
@@ -50,7 +50,8 @@ COPY "auth"."flow_state" ("id", "user_id", "auth_code", "code_challenge_method",
 --
 
 COPY "auth"."users" ("instance_id", "id", "aud", "role", "email", "encrypted_password", "email_confirmed_at", "invited_at", "confirmation_token", "confirmation_sent_at", "recovery_token", "recovery_sent_at", "email_change_token_new", "email_change", "email_change_sent_at", "last_sign_in_at", "raw_app_meta_data", "raw_user_meta_data", "is_super_admin", "created_at", "updated_at", "phone", "phone_confirmed_at", "phone_change", "phone_change_token", "phone_change_sent_at", "email_change_token_current", "email_change_confirm_status", "banned_until", "reauthentication_token", "reauthentication_sent_at", "is_sso_user", "deleted_at", "is_anonymous") FROM stdin;
-00000000-0000-0000-0000-000000000000	091bbc1b-3dde-4005-af30-6e309b8fdfeb	authenticated	authenticated	itabaka@gmail.com	$2a$10$bZCffyi5CQOvJe71wmSSzO6WHMtal1lEB6/1dNSzuwqRt1TkyFCAK	2026-09-23 12:09:08.996733+00	\N		\N		\N			\N	2026-12-01 17:42:02.525737+00	{"provider": "email", "providers": ["email"]}	{"email_verified": true}	\N	2026-09-23 12:09:08.980081+00	2026-12-02 19:41:22.141863+00	\N	\N			\N		0	\N		\N	f	\N	f
+00000000-0000-0000-0000-000000000000	269cbcb4-95cc-42a7-a44c-9c52b29472b1	authenticated	authenticated	nazma@gmail.com	$2a$10$npxJqjOaeYyveE/MJNUlX.5zwM2796JPCN1trKDyyHSvQmfpQExqC	2026-12-05 13:30:31.991823+00	\N		\N		\N			\N	2026-12-05 13:30:57.948759+00	{"provider": "email", "providers": ["email"]}	{"email_verified": true}	\N	2026-12-05 13:30:31.940517+00	2026-12-05 13:30:57.994259+00	\N	\N			\N		0	\N		\N	f	\N	f
+00000000-0000-0000-0000-000000000000	091bbc1b-3dde-4005-af30-6e309b8fdfeb	authenticated	authenticated	itabaka@gmail.com	$2a$10$bZCffyi5CQOvJe71wmSSzO6WHMtal1lEB6/1dNSzuwqRt1TkyFCAK	2026-09-23 12:09:08.996733+00	\N		\N		\N			\N	2026-12-05 13:32:20.065088+00	{"provider": "email", "providers": ["email"]}	{"email_verified": true}	\N	2026-09-23 12:09:08.980081+00	2026-12-05 13:32:20.128049+00	\N	\N			\N		0	\N		\N	f	\N	f
 \.
 
 
@@ -60,6 +61,7 @@ COPY "auth"."users" ("instance_id", "id", "aud", "role", "email", "encrypted_pas
 
 COPY "auth"."identities" ("provider_id", "user_id", "identity_data", "provider", "last_sign_in_at", "created_at", "updated_at", "id") FROM stdin;
 091bbc1b-3dde-4005-af30-6e309b8fdfeb	091bbc1b-3dde-4005-af30-6e309b8fdfeb	{"sub": "091bbc1b-3dde-4005-af30-6e309b8fdfeb", "email": "itabaka@gmail.com", "email_verified": false, "phone_verified": false}	email	2026-09-23 12:09:08.991694+00	2026-09-23 12:09:08.991756+00	2026-09-23 12:09:08.991756+00	c4333ebe-3493-413d-adaa-9e239b1aadce
+269cbcb4-95cc-42a7-a44c-9c52b29472b1	269cbcb4-95cc-42a7-a44c-9c52b29472b1	{"sub": "269cbcb4-95cc-42a7-a44c-9c52b29472b1", "email": "nazma@gmail.com", "email_verified": false, "phone_verified": false}	email	2026-12-05 13:30:31.983204+00	2026-12-05 13:30:31.983274+00	2026-12-05 13:30:31.983274+00	650b9250-2999-476b-929f-c45df98f0641
 \.
 
 
@@ -86,6 +88,9 @@ COPY "auth"."oauth_clients" ("id", "client_secret_hash", "registration_type", "r
 COPY "auth"."sessions" ("id", "user_id", "created_at", "updated_at", "factor_id", "aal", "not_after", "refreshed_at", "user_agent", "ip", "tag", "oauth_client_id", "refresh_token_hmac_key", "refresh_token_counter", "scopes") FROM stdin;
 5a2de56f-e109-4d42-8625-7deb29932f4c	091bbc1b-3dde-4005-af30-6e309b8fdfeb	2026-12-01 17:42:02.52761+00	2026-12-01 17:42:02.52761+00	\N	aal1	\N	\N	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	104.28.218.132	\N	\N	\N	\N	\N
 a8292aa0-ebe0-422d-8582-db603f0fbc56	091bbc1b-3dde-4005-af30-6e309b8fdfeb	2026-11-30 19:00:49.583068+00	2026-12-02 19:41:22.159492+00	\N	aal1	\N	2026-12-02 19:41:22.158799	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	104.28.218.132	\N	\N	\N	\N	\N
+1968d21b-cd41-4e57-8367-ecdb19e02d14	091bbc1b-3dde-4005-af30-6e309b8fdfeb	2026-12-05 13:31:33.04515+00	2026-12-05 13:31:33.04515+00	\N	aal1	\N	\N	Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1	114.122.83.238	\N	\N	\N	\N	\N
+9af11ecd-c37a-45a3-8088-1464923cc3d7	091bbc1b-3dde-4005-af30-6e309b8fdfeb	2026-12-05 13:31:33.084731+00	2026-12-05 13:31:33.084731+00	\N	aal1	\N	\N	Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1	114.122.83.238	\N	\N	\N	\N	\N
+86e355fc-68f0-4dc6-893c-8bc69092a1a7	091bbc1b-3dde-4005-af30-6e309b8fdfeb	2026-12-05 13:32:20.067101+00	2026-12-05 13:32:20.067101+00	\N	aal1	\N	\N	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	114.122.75.39	\N	\N	\N	\N	\N
 \.
 
 
@@ -96,6 +101,9 @@ a8292aa0-ebe0-422d-8582-db603f0fbc56	091bbc1b-3dde-4005-af30-6e309b8fdfeb	2026-1
 COPY "auth"."mfa_amr_claims" ("session_id", "created_at", "updated_at", "authentication_method", "id") FROM stdin;
 a8292aa0-ebe0-422d-8582-db603f0fbc56	2026-11-30 19:00:49.632401+00	2026-11-30 19:00:49.632401+00	password	70285c12-b3b6-452c-b86d-4dd8f155208d
 5a2de56f-e109-4d42-8625-7deb29932f4c	2026-12-01 17:42:02.610435+00	2026-12-01 17:42:02.610435+00	password	c75729c0-56c6-4192-bb45-1b10075a5a0e
+1968d21b-cd41-4e57-8367-ecdb19e02d14	2026-12-05 13:31:33.054668+00	2026-12-05 13:31:33.054668+00	password	65479cc7-de5e-4ee6-90fb-0234d25dee2d
+9af11ecd-c37a-45a3-8088-1464923cc3d7	2026-12-05 13:31:33.087059+00	2026-12-05 13:31:33.087059+00	password	a665ece7-77c9-415f-92f9-5764815a7a5c
+86e355fc-68f0-4dc6-893c-8bc69092a1a7	2026-12-05 13:32:20.137771+00	2026-12-05 13:32:20.137771+00	password	3a16cc31-c076-466d-9af0-2b79932fa83c
 \.
 
 
@@ -172,6 +180,9 @@ COPY "auth"."refresh_tokens" ("instance_id", "id", "token", "user_id", "revoked"
 00000000-0000-0000-0000-000000000000	124	v23zmblk6mls	091bbc1b-3dde-4005-af30-6e309b8fdfeb	t	2026-11-30 19:00:49.608593+00	2026-12-01 17:48:26.64431+00	\N	a8292aa0-ebe0-422d-8582-db603f0fbc56
 00000000-0000-0000-0000-000000000000	126	kneaj7us3dza	091bbc1b-3dde-4005-af30-6e309b8fdfeb	t	2026-12-01 17:48:26.660337+00	2026-12-02 19:41:22.11815+00	v23zmblk6mls	a8292aa0-ebe0-422d-8582-db603f0fbc56
 00000000-0000-0000-0000-000000000000	127	zrfs5m6zuia2	091bbc1b-3dde-4005-af30-6e309b8fdfeb	f	2026-12-02 19:41:22.133993+00	2026-12-02 19:41:22.133993+00	kneaj7us3dza	a8292aa0-ebe0-422d-8582-db603f0fbc56
+00000000-0000-0000-0000-000000000000	129	qd3gl3544dy3	091bbc1b-3dde-4005-af30-6e309b8fdfeb	f	2026-12-05 13:31:33.04887+00	2026-12-05 13:31:33.04887+00	\N	1968d21b-cd41-4e57-8367-ecdb19e02d14
+00000000-0000-0000-0000-000000000000	130	2if5xsgcv7jx	091bbc1b-3dde-4005-af30-6e309b8fdfeb	f	2026-12-05 13:31:33.085685+00	2026-12-05 13:31:33.085685+00	\N	9af11ecd-c37a-45a3-8088-1464923cc3d7
+00000000-0000-0000-0000-000000000000	131	4qimmc72exqz	091bbc1b-3dde-4005-af30-6e309b8fdfeb	f	2026-12-05 13:32:20.103189+00	2026-12-05 13:32:20.103189+00	\N	86e355fc-68f0-4dc6-893c-8bc69092a1a7
 \.
 
 
@@ -266,9 +277,9 @@ a8e991fc-b5ab-487c-886a-b385eac8a3dd	ITB-008	Keychain Sawit Industries	\N	30000	
 1d9554b9-62e4-45aa-8505-905feaf23e5b	ITB-007	Rotating Standee Ichinose Asuna	\N	120000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/fad4d964-7802-4f85-ba48-2a957790f59f.png	4	t	0	2026-11-24 16:47:37.786204+00	2026-12-01 15:14:26.214744+00	MERCHANDISE	{}	\N	f
 e6f00df9-6ff6-4b11-8092-af24e540c29c	APP-005	Itabaka Hoodie v3	\N	220000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/2bb8ad94-b378-426d-8792-191cf59e0fdc.jpg	9	t	0	2026-11-24 16:48:51.148227+00	2026-11-25 17:26:09.574985+00	APPAREL	{L,XL,2XL}	HOODIE	f
 f0d41124-482d-4f5e-9041-7863b0d4ae92	ITB-009	Standee Rio Armed	\N	140000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/dcc26d7b-c46a-48a5-9147-90a3d632a062.png	9	t	0	2026-11-26 00:56:04.663213+00	2026-12-01 15:14:26.214744+00	MERCHANDISE	{}	\N	f
+4c614771-69cf-4f8d-b4e2-3da8be684a49	ITB-001	Yvonne Acrylic Standee	[PRE-ORDER ITEM]	140000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/3997379b-1b76-454f-a614-84d0ff871219.png	4	t	10	2026-09-23 12:03:15.698514+00	2026-12-05 13:56:16.806177+00	MERCHANDISE	{}	\N	f
 712e41e7-8d86-499d-868e-c3f28e51b5af	APP-001	Jaket ARA Biru	lorem ipsum dolor sit amet	400000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/7bf90a31-3e67-423d-b8bb-c20083662685.jpg	\N	t	0	2026-10-02 23:45:30.642821+00	2026-11-30 17:55:12.682762+00	APPAREL	{M,L,XL,XXL}	JACKET	f
 03b97cd0-0eda-4b57-b740-99f2d68e5be4	ITB-005	Volkswagen Scirocco GT 24 Sunaookami Shiroko	Art by @hazaky	175000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/6c79e246-3528-4719-b5cf-92e326d3c524.png	1	t	0	2026-10-03 09:14:39.496659+00	2026-11-25 17:46:47.451162+00	MERCHANDISE	{}	\N	f
-4c614771-69cf-4f8d-b4e2-3da8be684a49	ITB-001	Yvonne Acrylic Standee	Art By Hameru	140000	https://zzwmrvddaegjybsskmjv.supabase.co/storage/v1/object/public/product-images/products/3997379b-1b76-454f-a614-84d0ff871219.png	4	t	10	2026-09-23 12:03:15.698514+00	2026-11-25 17:46:52.896682+00	MERCHANDISE	{}	\N	f
 \.
 
 
@@ -490,6 +501,25 @@ e8ffbf63-9ea2-4ba5-8a5b-b56d6c5ba81e	712e41e7-8d86-499d-868e-c3f28e51b5af	2026-1
 b05d27c6-9f61-4caa-8299-0d63456b6b16	6cf8ac72-c00a-4577-8535-138bca761e68	2026-12-04 21:17:32.882268+00	\N
 bbba1e96-560c-4c3d-944c-0a536548c7eb	6cf8ac72-c00a-4577-8535-138bca761e68	2026-12-04 21:17:33.484165+00	\N
 ef0c1951-755a-40ac-a367-850d0cd248ce	aca4e3e6-28d3-42d8-bad1-3ba8915a3bb4	2026-12-04 21:17:36.638469+00	\N
+7be66cea-19bb-45a7-973e-13d84d9494aa	c7c87c22-78b2-40ec-8a04-83c493dc0b1b	2026-12-05 13:45:27.855233+00	\N
+69a0fb94-866a-4b26-af80-f9ea975d60ad	f0d41124-482d-4f5e-9041-7863b0d4ae92	2026-12-05 13:52:45.497574+00	\N
+05291906-2575-40c0-a585-4d2dc4f8beb9	f0d41124-482d-4f5e-9041-7863b0d4ae92	2026-12-05 13:52:48.932062+00	\N
+1bfaec6f-b99f-44d9-b287-2c23a2d60d6c	f0d41124-482d-4f5e-9041-7863b0d4ae92	2026-12-05 13:52:53.498093+00	\N
+ca5b5ab7-8619-4893-9293-62028c198749	f0d41124-482d-4f5e-9041-7863b0d4ae92	2026-12-05 13:52:53.920494+00	\N
+aa2e7bfa-2619-47b1-9e35-491c97191faf	f0d41124-482d-4f5e-9041-7863b0d4ae92	2026-12-05 13:52:54.584505+00	\N
+3013e1a2-3c08-481b-b2a3-37e0fe0af0bd	f0d41124-482d-4f5e-9041-7863b0d4ae92	2026-12-05 13:52:54.836406+00	\N
+8f8548e2-e69d-45e2-a5eb-df20bbbe393a	f0d41124-482d-4f5e-9041-7863b0d4ae92	2026-12-05 13:52:54.969431+00	\N
+eb98b62c-0f63-4dfd-bceb-03d815ca60fd	f0d41124-482d-4f5e-9041-7863b0d4ae92	2026-12-05 13:52:58.999695+00	\N
+756fc0f7-9069-42af-952b-147776be6b81	f0d41124-482d-4f5e-9041-7863b0d4ae92	2026-12-05 13:52:59.188179+00	\N
+80d5649a-08be-4911-9cfe-9488d5a48ed5	f0d41124-482d-4f5e-9041-7863b0d4ae92	2026-12-05 13:52:59.399266+00	\N
+2aa6c59e-87eb-4dc7-b08a-ef9fc3e8a8ba	f0d41124-482d-4f5e-9041-7863b0d4ae92	2026-12-05 13:52:59.545739+00	\N
+7684e251-5274-483b-9d45-81d022e4d7ad	f0d41124-482d-4f5e-9041-7863b0d4ae92	2026-12-05 13:53:29.035631+00	\N
+17c4e6b6-a77a-46f8-aaa5-f3d2e9574025	2405f07d-b40c-4df2-a4ca-fb28f03219c2	2026-12-05 13:53:31.452371+00	\N
+1ecee09e-621a-4561-a118-0dac39d85fb1	2405f07d-b40c-4df2-a4ca-fb28f03219c2	2026-12-05 13:53:31.666001+00	\N
+3296793b-116e-4f40-9c84-8d8a876c2105	4c614771-69cf-4f8d-b4e2-3da8be684a49	2026-12-05 13:57:38.166319+00	\N
+1809d97a-425d-496b-b96c-5e0c26b07bdc	4c614771-69cf-4f8d-b4e2-3da8be684a49	2026-12-05 13:57:38.599649+00	\N
+dad7c146-29c5-46c8-a686-1d99b04a83da	4c614771-69cf-4f8d-b4e2-3da8be684a49	2026-12-05 13:57:38.69351+00	\N
+64c764fe-780a-4fb8-8a95-383645878a77	4c614771-69cf-4f8d-b4e2-3da8be684a49	2026-12-05 13:57:38.942+00	\N
 \.
 
 
@@ -499,6 +529,7 @@ ef0c1951-755a-40ac-a367-850d0cd248ce	aca4e3e6-28d3-42d8-bad1-3ba8915a3bb4	2026-1
 
 COPY "public"."profiles" ("id", "role", "display_name", "created_at") FROM stdin;
 091bbc1b-3dde-4005-af30-6e309b8fdfeb	admin	itabaka@gmail.com	2026-09-23 12:09:08.977778+00
+269cbcb4-95cc-42a7-a44c-9c52b29472b1	staff	nazma@gmail.com	2026-12-05 13:30:31.937605+00
 \.
 
 
@@ -507,8 +538,8 @@ COPY "public"."profiles" ("id", "role", "display_name", "created_at") FROM stdin
 --
 
 COPY "public"."promo_members" ("id", "plate_code", "member_name", "discount_type", "discount_value", "is_active", "is_used", "used_order_id", "used_at", "created_at", "updated_at") FROM stdin;
-bbc7b69b-b0fc-4b2c-b4d8-21470cfe6973	F4382FHS	LUQMAN AHMAD	FIXED	100000	t	f	\N	\N	2026-11-14 20:21:05.513538+00	2026-12-01 17:45:03.791+00
 6d57bd6d-4d8e-41bd-b878-ec889fc15326	D3508UCC	FATHUR RIZQI	FIXED	100000	t	f	\N	\N	2026-11-14 20:21:05.513538+00	2026-11-22 17:21:34.735+00
+bbc7b69b-b0fc-4b2c-b4d8-21470cfe6973	F4382FHS	LUQMAN AHMAD	PERCENT	10	t	f	\N	\N	2026-11-14 20:21:05.513538+00	2026-12-05 13:45:15.464+00
 a96d61e3-391e-4a95-83f4-3072028dd7d3	D1586YVL	ALFINDI	FIXED	100000	t	f	\N	\N	2026-11-14 20:21:05.513538+00	2026-11-14 22:26:21.303594+00
 55dab504-e829-4d37-b926-5a7ed080c4d8	D4056ZCU	ERLANGGA FERDIANSYAH	FIXED	100000	t	f	\N	\N	2026-11-14 20:21:05.513538+00	2026-11-14 22:26:21.303594+00
 be7885f2-c502-4be9-bda2-201259b6f9a7	D4520SBM	KLEINDA FATIMA	FIXED	100000	t	f	\N	\N	2026-11-14 20:21:05.513538+00	2026-11-14 22:26:21.303594+00
@@ -582,7 +613,7 @@ COPY "public"."site_settings" ("id", "site_name", "site_title", "site_descriptio
 -- Name: refresh_tokens_id_seq; Type: SEQUENCE SET; Schema: auth; Owner: supabase_auth_admin
 --
 
-SELECT pg_catalog.setval('"auth"."refresh_tokens_id_seq"', 127, true);
+SELECT pg_catalog.setval('"auth"."refresh_tokens_id_seq"', 131, true);
 
 
 --
@@ -596,6 +627,6 @@ SELECT pg_catalog.setval('"public"."order_invoice_seq"', 73, true);
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict sTY6nTtU0MCOq3olUiLa8TTYCrd3d90a5SbvgLAVixKC4s0Ttl4V8OMNoTyapQI
+-- \unrestrict Dn4JrJqaVDxUofDdt7vphnGdGunrSL4PSCllcPiYjAGnFWMGytdvRNGZmfOtZAO
 
 RESET ALL;
