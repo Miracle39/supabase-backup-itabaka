@@ -1453,6 +1453,8 @@ CREATE TABLE IF NOT EXISTS "public"."products" (
     "available_sizes" "text"[] DEFAULT '{}'::"text"[] NOT NULL,
     "apparel_type" "text",
     "featured" boolean DEFAULT false NOT NULL,
+    "detail_description" "text",
+    "gallery_images" "text"[] DEFAULT ARRAY[]::"text"[] NOT NULL,
     CONSTRAINT "products_apparel_type_check" CHECK (((("category" = 'MERCHANDISE'::"text") AND ("apparel_type" IS NULL)) OR (("category" = 'APPAREL'::"text") AND ("apparel_type" IS NOT NULL)))),
     CONSTRAINT "products_category_check" CHECK (("category" = ANY (ARRAY['MERCHANDISE'::"text", 'APPAREL'::"text"]))),
     CONSTRAINT "products_price_check" CHECK (("price" >= 0)),
