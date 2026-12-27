@@ -4,7 +4,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict wu0GkaK63KBLAl9t0UvsEDNJCV1NOtL7kEstYjxREAU2KogdKTXhoRllYwD9YfQ
+-- \restrict lueNKR6HocHoq80ZYNMDn5voOtEsjJ6tMEHmogYwEdVmErlNKhfT9edlefI2g6P
 
 -- Dumped from database version 17.11
 -- Dumped by pg_dump version 17.12
@@ -634,6 +634,6 @@ SELECT pg_catalog.setval('"public"."order_invoice_seq"', 74, true);
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict wu0GkaK63KBLAl9t0UvsEDNJCV1NOtL7kEstYjxREAU2KogdKTXhoRllYwD9YfQ
+-- \unrestrict lueNKR6HocHoq80ZYNMDn5voOtEsjJ6tMEHmogYwEdVmErlNKhfT9edlefI2g6P
 
 RESET ALL;
